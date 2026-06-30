@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲームIDコレクション</title>
+    <style>
+        /* 全体の共通デザイン */
+        body { 
+            font-family: 'Helvetica Neue', Arial, sans-serif; 
+            background: #12161a; 
+            color: #ffffff;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 { 
+            font-size: 24px; 
+            margin-bottom: 5px; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        /* ゲームカードの基本構造 */
+        .game-card {
+            background: #1e252b;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-left: 6px solid #ccc;
+            display: flex;
+            flex-direction: column;
+        }
+        .game-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .id-text {
+            font-size: 15px;
+            color: #e2e8f0;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        /* コピーボタンの基本構造 */
+        .copy-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .copy-btn:active { transform: scale(0.98); }
+
+        /* 各ゲーム個別のイメージカラー設定 */
+        .valo { border-left-color: #ff4655; }
+        .valo .game-title { color: #ff4655; }
+        .valo .copy-btn { background-color: #ff4655; }
+        .valo .copy-btn:hover { background-color: #dc3240; }
+
+        .mc { border-left-color: #578a34; }
+        .mc .game-title { color: #7faa55; }
+        .mc .copy-btn { background-color: #578a34; }
+        .mc .copy-btn:hover { background-color: #436b28; }
+
+        .fn { border-left-color: #31b0d5; }
+        .fn .game-title { color: #31b0d5; }
+        .fn .copy-btn { background-color: #31b0d5; }
+        .fn .copy-btn:hover { background-color: #269abc; }
+
+        .steam { border-left-color: #101822; }
+        .steam .game-title { color: #66c0f4; }
+        .steam .copy-btn { background-color: #1b2838; border: 1px solid #66c0f4; }
+        .steam .copy-btn:hover { background-color: #101822; }
+
+        .roblox { border-left-color: #ffffff; }
+        .roblox .game-title { color: #ffffff; }
+        .roblox .copy-btn { background-color: #4a4a4a; }
+        .roblox .copy-btn:hover { background-color: #333333; }
+
+        .pjsekai { border-left-color: #00e5ff; }
+        .pjsekai .game-title { color: #00e5ff; }
+        .pjsekai .copy-btn { background-color: #00b2cc; }
+        .pjsekai .copy-btn:hover { background-color: #008094; }
+
+        /* 下からフワッと出るポップアップ通知 */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #28a745;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+            opacity: 0;
+            z-index: 1000;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <h1>MY GAME IDs</h1>
+    <div class="subtitle">タップすると各ゲームのIDをコピーできます</div>
+
+    <div class="grid-container">
+
+        <!-- VALORANT -->
+        <div class="game-card valo">
+            <div class="game-title">VALORANT</div>
+            <div class="id-text">これは絶対嘘じゃない#いちばん星</div>
+            <button class="copy-btn" onclick="copyId('これは絶対嘘じゃない#いちばん星', 'VALORANT')">IDをコピー</button>
+        </div>
+
+        <!-- Minecraft -->
+        <div class="game-card mc">
+            <div class="game-title">Minecraft</div>
+            <div class="id-text">hananboxCH</div>
+            <button class="copy-btn" onclick="copyId('hananboxCH', 'Minecraft')">IDをコピー</button>
+        </div>
+
+        <!-- Fortnite -->
+        <div class="game-card fn">
+            <div class="game-title">Fortnite</div>
+            <div class="id-text">いつか本当になること</div>
+            <button class="copy-btn" onclick="copyId('いつか本当になること', 'Fortnite')">IDをコピー</button>
+        </div>
+
+        <!-- Steam -->
+        <div class="game-card steam">
+            <div class="game-title">Steam (フレンドコード)</div>
+            <div class="id-text">1732869712</div>
+            <button class="copy-btn" onclick="copyId('1732869712', 'Steam')">IDをコピー</button>
+        </div>
+
+        <!-- Roblox -->
+        <div class="game-card roblox">
+            <div class="game-title">Roblox</div>
+            <div class="id-text">Uniiichan_ww.</div>
+            <button class="copy-btn" onclick="copyId('Uniiichan_ww.', 'Roblox')">IDをコピー</button>
+        </div>
+
+        <!-- プロセカ -->
+        <div class="game-card pjsekai">
+            <div class="game-title">プロジェクトセカイ</div>
+            <div class="id-text">108872348219793418</div>
+            <button class="copy-btn" onclick="copyId('108872348219793418', 'プロセカ')">IDをコピー</button>
+        </div>
+
+    </div>
+
+    <!-- コピー完了通知 -->
+    <div id="toast" class="toast">コピーしました！</div>
+
+    <script>
+    function copyId(text, gameName) {
+        navigator.clipboard.writeText(text).then(() => {
+            const toast = document.getElementById('toast');
+            toast.innerText = gameName + 'のIDをコピーしました！';
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }).catch(err => {
+            alert('コピーに失敗しました。手動でコピーしてください：' + text);
+        });
+    }
+    </script>
+
+</body>
+</html>
