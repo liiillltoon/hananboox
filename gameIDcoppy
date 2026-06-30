@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲームIDコピー</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; padding-top: 50px; background-color: #f0f2f5; }
+        .box { background: white; padding: 30px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { font-size: 20px; color: #333; }
+        button { padding: 15px 30px; font-size: 18px; font-weight: bold; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px; }
+        button:active { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>フレンド申請はこちら！</h1>
+    <!-- ↓ あなたのゲームIDに変えてください -->
+    <p>ゲームID: <strong>1234-5678-9012</strong></p> 
+    
+    <!-- ↓ writeText(' ') の中にIDを入れてください -->
+    <button onclick="navigator.clipboard.writeText('1234-5678-9012').then(() => alert('IDをコピーしました！'))">
+        ワンタップでIDをコピー
+    </button>
+</div>
+
+</body>
+</html>
